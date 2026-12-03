@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const sortInput = (input: string) => Array.from(input.split('\n').filter(Boolean).map(Number).toSorted().reduce<Map<number, number>>((res, val) => {
-  const current = res.get(val) ?? 0;
+  const current = res.getOrInsert(val, 0);
 
   return res.set(val, current + 1);
 }, new Map())).toSorted(([_a, aCount], [_b, bCount]) => bCount - aCount)
