@@ -19,10 +19,9 @@
     "forceConsistentCasingInFileNames": true,
 
     "types": ["bun-types"],
-    "baseUrl": ".",
     "paths": {
-      "@lib": ["lib/index.ts"],
-      "@lib/*": ["lib/*"]
+      "@lib": ["./lib/index.ts"],
+      "@lib/*": ["./lib/*"]
     }
   }
 }
