@@ -10,7 +10,7 @@ const sortInput = (input: string) =>
       .map(Number)
       .toSorted()
       .reduce<Map<number, number>>((res, val) => {
-        const current = res.getOrInsert(val, 0);
+        const current = res.get(val) || 0;
 
         return res.set(val, current + 1);
       }, new Map()),
@@ -25,10 +25,6 @@ export function part1(input: string): number {
 }
 
 export function part2(input: string): number {
-  console.log(
-    '🚀 ~ part2 ~ sortInput(input).slice(-3):',
-    sortInput(input).slice(-3),
-  );
   return sortInput(input)
     .slice(-3)
     .reduce((res, [val]) => {

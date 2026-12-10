@@ -34,7 +34,7 @@ export function part2(input: string): number {
     .trim()
     .split('')
     .reduce<Map<string, number>>((lookup, step) => {
-      const current = lookup.getOrInsert(step, 0);
+      const current = lookup.get(step) || 0;
 
       return lookup.set(step, current + 1);
     }, new Map());
